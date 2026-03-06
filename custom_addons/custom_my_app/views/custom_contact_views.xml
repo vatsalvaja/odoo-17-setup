@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="custom_contact_view_tree" model="ir.ui.view">
+        <field name="name">custom.contact.tree</field>
+        <field name="model">custom.contact</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="address"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="custom_contact_view_form" model="ir.ui.view">
+        <field name="name">custom.contact.form</field>
+        <field name="model">custom.contact</field>
+        <field name="arch" type="xml">
+            <form string="Contact">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="address"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="custom_contact_view_search" model="ir.ui.view">
+        <field name="name">custom.contact.search</field>
+        <field name="model">custom.contact</field>
+        <field name="arch" type="xml">
+            <search string="Contacts">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="address"/>
+                <separator/>
+                <filter string="Has Email" name="has_email" domain="[('email', '!=', False)]"/>
+                <filter string="No Email" name="no_email" domain="[('email', '=', False)]"/>
+                <separator/>
+                <filter string="Has Phone" name="has_phone" domain="[('phone', '!=', False)]"/>
+                <filter string="No Phone" name="no_phone" domain="[('phone', '=', False)]"/>
+                <separator/>
+                <filter string="Has Address" name="has_address" domain="[('address', '!=', False)]"/>
+                <filter string="No Address" name="no_address" domain="[('address', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Name" name="group_by_name" context="{'group_by': 'name'}"/>
+                    <filter string="Email" name="group_by_email" context="{'group_by': 'email'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="custom_contact_action" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
+        <field name="res_model">custom.contact</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="custom_contact_view_search"/>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="custom_my_app_menu_root" name="Custom My App" sequence="10"/>
+
+    <menuitem id="custom_my_app_menu_contacts" name="Contacts" parent="custom_my_app_menu_root" action="custom_contact_action" sequence="10"/>
+
+</odoo>
